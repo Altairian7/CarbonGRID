@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Blueprint grid for DeploymentModel */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(59,130,246,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.08) 1px, transparent 1px),
+    linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+
+.light .blueprint-grid {
+  background-image:
+    linear-gradient(rgba(59,130,246,0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.12) 1px, transparent 1px),
+    linear-gradient(rgba(59,130,246,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.06) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+
+.callout-line {
+  stroke-dasharray: 4 3;
+  animation: callout-dash 1s linear infinite;
+}
+
+@keyframes callout-dash {
+  to { stroke-dashoffset: -7; }
+}
+
+/* Light mode overrides */
+.light .deployment-section {
+  background: #f8fafc !important;
+}
+
+.light .deployment-blueprint {
+  background: #e2e8f0 !important;
+}
+
+.light .deployment-log-bg {
+  background: #f1f5f9 !important;
+}
+
+.light .deployment-log-header {
+  background: #e2e8f0 !important;
+}
+
+/* PDF download animation */
+@keyframes pdf-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.pdf-downloading {
+  animation: pdf-pulse 0.6s ease-in-out;
+}
